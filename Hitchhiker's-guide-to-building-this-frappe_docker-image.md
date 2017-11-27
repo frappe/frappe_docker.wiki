@@ -12,8 +12,7 @@
 3. Create a new bench
 
 	The init command will create a bench directory with frappe framework
-	installed. It will be setup for periodic backups and auto updates once
-	a day.
+	installed.
 		
 		cd .. && bench init frappe-bench --skip-bench-mkdir --skip-redis-config-generation && cd frappe-bench
 		mv Procfile_docker Procfile && mv sites/common_site_config_docker.json sites/common_site_config.json
