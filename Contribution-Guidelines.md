@@ -5,7 +5,7 @@
 
 ## Pull Requests
 
-- Send pull request to `develop` branch. When it is merged, it will trigger build for 5 images.
+- Send pull request to `develop` branch. When it is merged, it will trigger build for images.
 - Every once in a while (or before monthly release) develop will be merged into master.
 
 ## Documentation
