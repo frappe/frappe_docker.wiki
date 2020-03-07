@@ -1,3 +1,5 @@
+Note: This is required only for Linux docker host due to https://github.com/docker/for-linux/issues/264
+
 Local deployment takes care of quickly setting up a working frappe site. It can be use to build applications that depend on Frappe/ERPNext Rest API. All the requests from locally developed application can be made on erpnext sites served as *.localhost from containers.
 
 There is a challenge when services from container try to connect to app running on localhost. They connect to `localhost`. One such example is Frappe Webhooks. During development of an app that catches frappe webhook, POST requests made from container need to reach app being developed locally.
