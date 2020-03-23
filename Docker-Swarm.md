@@ -347,17 +347,14 @@ services:
       restart_policy:
         condition: on-failure
       labels:
-        # https://github.com/containous/traefik/issues/692#issuecomment-248657558
-        - traefik.frontend.rule=HostRegexp:${SITES?Variable SITES not set}
-        - traefik.enable=true
-        - traefik.port=80
-        - traefik.tags=traefik-public
-        - traefik.docker.network=traefik-public
-        # Traefik service that listens to HTTP
-        - traefik.redirectorservice.frontend.entryPoints=http
-        - traefik.redirectorservice.frontend.redirect.entryPoint=https
-        # Traefik service that listens to HTTPS
-        - traefik.webservice.frontend.entryPoints=https
+        - "traefik.docker.network=traefik-public"
+        - "traefik.enable=true"
+        - "traefik.http.services.frappe-bench-v12.loadbalancer.server.port=80"
+        # Http
+        - "traefik.http.routers.frappe-bench-v12.rule=Host(${SITES?Variable SITES not set})"
+        - "traefik.http.routers.frappe-bench-v12.entrypoints=http,https"
+        # Enable Let's encrypt auto certificate creation
+        - "traefik.http.routers.frappe-bench-v12.tls.certresolver=certbot"
 
   erpnext-python:
     image: frappe/erpnext-worker:${VERSION?Variable VERSION not set}
@@ -451,9 +448,12 @@ networks:
 
 Use environment variables:
 
-- `VERSION=12`
+- `VERSION=v12` set to preferred version tag
 - `MARIADB_HOST=frappe-mariadb_mariadb-master`
-- `SITES=site1.example.com,site2.example.com`
+- `SITES` variable is list of sites in back tick and separated by comma
+```
+SITES=`site1.example.com`,`site2.example.com`
+```
 
 ### Create new site job
 
