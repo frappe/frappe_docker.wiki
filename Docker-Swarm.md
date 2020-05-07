@@ -331,7 +331,7 @@ services:
       - frappe-network
 
   erpnext-nginx:
-    image: frappe/erpnext-nginx:${VERSION?Variable VERSION not set}
+    image: frappe/erpnext-nginx:v12.7.1
     environment:
       - FRAPPE_PY=erpnext-python
       - FRAPPE_PY_PORT=8000
@@ -357,7 +357,7 @@ services:
         - "traefik.http.routers.frappe-bench-v12.tls.certresolver=certbot"
 
   erpnext-python:
-    image: frappe/erpnext-worker:${VERSION?Variable VERSION not set}
+    image: frappe/erpnext-worker:v12.7.1
     deploy:
       restart_policy:
         condition: on-failure
@@ -375,7 +375,7 @@ services:
       - frappe-network
 
   frappe-socketio:
-    image: frappe/frappe-socketio:${VERSION?Variable VERSION not set}
+    image: frappe/frappe-socketio:v12.5.1
     deploy:
       restart_policy:
         condition: on-failure
@@ -385,7 +385,7 @@ services:
       - frappe-network
 
   frappe-worker-default:
-    image: frappe/erpnext-worker:${VERSION?Variable VERSION not set}
+    image: frappe/erpnext-worker:v12.7.1
     deploy:
       restart_policy:
         condition: on-failure
@@ -396,7 +396,7 @@ services:
       - frappe-network
 
   frappe-worker-short:
-    image: frappe/erpnext-worker:${VERSION?Variable VERSION not set}
+    image: frappe/erpnext-worker:v12.7.1
     deploy:
       restart_policy:
         condition: on-failure
@@ -409,7 +409,7 @@ services:
       - frappe-network
 
   frappe-worker-long:
-    image: frappe/erpnext-worker:${VERSION?Variable VERSION not set}
+    image: frappe/erpnext-worker:v12.7.1
     deploy:
       restart_policy:
         condition: on-failure
@@ -422,7 +422,7 @@ services:
       - frappe-network
 
   frappe-schedule:
-    image: frappe/erpnext-worker:${VERSION?Variable VERSION not set}
+    image: frappe/erpnext-worker:v12.7.1
     deploy:
       restart_policy:
         condition: on-failure
@@ -448,7 +448,6 @@ networks:
 
 Use environment variables:
 
-- `VERSION=v12` set to preferred version tag
 - `MARIADB_HOST=frappe-mariadb_mariadb-master`
 - `SITES` variable is list of sites in back tick and separated by comma
 ```
