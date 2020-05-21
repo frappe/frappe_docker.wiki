@@ -58,3 +58,13 @@ docker run \
     --network frappebench00_default \
     frappe/erpnext-worker:v12 migrate
 ```
+
+6. Rename sites for trying out locally
+
+```sh
+docker exec -it frappebench00_erpnext-python_1 bash
+
+root@747fcbf988:/home/frappe/frappe-bench/sites# mv erp.site.com erp.site.localhost
+```
+
+Visit `http://erp.site.localhost` to try out the update
