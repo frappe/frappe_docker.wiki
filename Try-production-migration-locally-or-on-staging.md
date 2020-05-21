@@ -59,7 +59,7 @@ docker run \
     frappe/erpnext-worker:v12 migrate
 ```
 
-6. Rename sites for trying out locally
+6. Rename sites to have suffix `.localhost` for trying out locally
 
 ```sh
 docker exec -it frappebench00_erpnext-python_1 bash
