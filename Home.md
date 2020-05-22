@@ -6,4 +6,5 @@ Welcome to the frappe_docker wiki!
   - [Docker Swarm](Docker-Swarm)
 - DevOps
   - [Try production migration locally or on staging](Try-production-migration-locally-or-on-staging)
+  - [Migrate from frappe-bench to containerized cloud](Migrate-from-frappe-bench-to-containerized-cloud)
 - [Troubleshoot](Troubleshoot)
