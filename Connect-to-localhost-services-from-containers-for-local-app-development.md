@@ -19,6 +19,8 @@ services:
 
 Example command:
 
+With docker-compose
+
 ```sh
 # Start services
 docker-compose \
@@ -35,6 +37,17 @@ docker-compose \
     -f installation/docker-compose-erpnext.yml \
     -f development/docker-compose-localizer.yml \
     --project-directory installation run --publish 80:80 -d erpnext-nginx
+```
+
+With docker run
+
+```sh
+docker run -d \
+  --name localizer \
+  -e API_PORT=8800 \
+  --restart=on-failure \
+  --network frappe_docker_devcontainer_default \
+  registry.gitlab.com/castlecraft/docker-craft/localizer:latest
 ```
 
 This will start a service called `localizer`. It will relay request from container port `8080` to localhost on any port set in `API_PORT`.
