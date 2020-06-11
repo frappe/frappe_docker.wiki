@@ -39,7 +39,7 @@ docker-compose \
     --project-directory installation run --publish 80:80 -d erpnext-nginx
 ```
 
-With docker run
+Or with docker run
 
 ```sh
 docker run -d \
