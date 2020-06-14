@@ -52,7 +52,7 @@ $ sed -i -e "s/ADMIN_PASSWORD=admin/ADMIN_PASSWORD=supersecret/g" .env
 $ sed -i -e "s/MYSQL_ROOT_PASSWORD=admin/MYSQL_ROOT_PASSWORD=longsecretpassword/g" .env
 ```
 
-## Start Services
+## Start Services (run as craft)
 
 ```sh
 docker-compose --project-name erpnext up -d
