@@ -5,6 +5,7 @@ Add following labels to *-nginx service
   - "traefik.http.routers.custom-domain.entrypoints=web"
   - "traefik.http.middlewares.custom-domain.headers.customrequestheaders.Host=mysite.localhost"
   - "traefik.http.routers.custom-domain.middlewares=custom-domain"
+  # Add following header only if TLS is needed in case of live server
   - "traefik.http.routers.custom-domain.tls.certresolver=myresolver"
 ```
 
@@ -26,6 +27,7 @@ erpnext-nginx:
     - "traefik.http.routers.custom-domain.entrypoints=web"
     - "traefik.http.middlewares.custom-domain.headers.customrequestheaders.Host=mysite.localhost"
     - "traefik.http.routers.custom-domain.middlewares=custom-domain"
+    # Add following header only if TLS is needed in case of live server
     - "traefik.http.routers.custom-domain.tls.certresolver=myresolver"
     - "${ENTRYPOINT_LABEL}"
     - "${CERT_RESOLVER_LABEL}"
