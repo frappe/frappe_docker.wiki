@@ -5,6 +5,7 @@ Welcome to the frappe_docker wiki!
 - Production
   - [Easiest Install](Easiest-Install)
 - DevOps
+  - [Add custom domain using Traefik](Add-custom-domain-using-Traefik)
   - [Try production migration locally or on staging](Try-production-migration-locally-or-on-staging)
   - [Migrate from frappe-bench to containerized cloud](Migrate-from-frappe-bench-to-containerized-cloud)
 - [Troubleshoot](Troubleshoot)
