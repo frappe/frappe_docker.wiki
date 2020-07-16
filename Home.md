@@ -2,6 +2,7 @@ Welcome to the frappe_docker wiki!
 
 - Development
   - [Connect to localhost services from containers for local app development](Connect-to-localhost-services-from-containers-for-local-app-development)
+  - [Bench Console and VS Code debugger](Bench-Console-and-VS-Code-debugger)
 - Production
   - [Easiest Install](Easiest-Install)
 - DevOps
