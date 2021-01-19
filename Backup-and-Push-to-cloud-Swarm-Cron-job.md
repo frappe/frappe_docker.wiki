@@ -19,6 +19,8 @@ services:
       replicas: 0
       restart_policy:
         condition: none
+    networks:
+      - frappe-network
 
   push-backup:
     image: frappe/erpnext-worker:v12.10.1
@@ -40,6 +42,8 @@ services:
       replicas: 0
       restart_policy:
         condition: none
+    networks:
+      - frappe-network
 
 volumes:
   sites-vol:
