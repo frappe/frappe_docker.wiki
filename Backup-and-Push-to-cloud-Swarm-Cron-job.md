@@ -1,7 +1,7 @@
 Install [crazy-max/swarm-cronjob](https://github.com/crazy-max/swarm-cronjob) and then deploy following stack.
 
 ```yaml
-version: "3.2"
+version: "3.7"
 
 services:
   backup:
