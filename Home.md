@@ -6,6 +6,7 @@ Welcome to the frappe_docker wiki!
 - Production
   - [Easiest Install](Easiest-Install)
   - [Backup and Push to cloud Swarm Cron job](Backup-and-Push-to-cloud-Swarm-Cron-job)
+  - [Expose native bench through traefik](Expose-native-bench-through-traefik)
 - DevOps
   - [Add custom domain using Traefik](Add-custom-domain-using-Traefik)
   - [Try production migration locally or on staging](Try-production-migration-locally-or-on-staging)
