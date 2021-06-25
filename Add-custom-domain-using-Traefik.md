@@ -6,8 +6,9 @@ Add following labels to *-nginx service
   - "traefik.http.routers.custom-domain.entrypoints=web"
   - "traefik.http.middlewares.custom-domain.headers.customrequestheaders.Host=mysite.localhost"
   - "traefik.http.routers.custom-domain.middlewares=custom-domain"
-  # Add following header only if TLS is needed in case of live server
-  - "traefik.http.routers.custom-domain.tls.certresolver=myresolver"
+  # Add following header only if TLS is needed in case of live server, use one of below
+  - "traefik.http.routers.custom-domain.tls.certresolver=myresolver" # For Single Bench
+  - "traefik.http.routers.custom-domain.tls.certresolver=le" # For Docker Swarm
 ```
 
 Example:
