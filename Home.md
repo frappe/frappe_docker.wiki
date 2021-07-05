@@ -5,7 +5,7 @@ Welcome to the frappe_docker wiki!
   - [Bench Console and VS Code debugger](Bench-Console-and-VS-Code-debugger)
 - Production
   - [Easiest Install](Easiest-Install)
-  - [Backup and Push to cloud Swarm Cron job](Backup-and-Push-to-cloud-Swarm-Cron-job)
+  - [Backup and Push to cloud Cron job](Backup-and-Push-to-cloud-Cron-job)
   - [Expose native bench through traefik](Expose-native-bench-through-traefik)
   - [Patch code from images](Patch-code-from-images)
 - DevOps
