@@ -61,3 +61,77 @@ Note:
 - Change image and tag version as per need.
 - Change environment variables as per the bucket credentials.
 - Change cron string(s) as per need.
+
+### For docker-compose based installation not using docker swarm
+
+Add minio 
+
+```yaml
+version: "3.7"
+services:
+  minio:
+    image: minio/minio
+    command: ["server", "/data"]
+    environment:
+      - MINIO_ACCESS_KEY=RANDOMACCESSKEY
+      - MINIO_SECRET_KEY=RANDOMSECRETKEY
+    volumes:
+      - "minio-vol:/data"
+    networks:
+      - erpnext-network
+    # Do not enable, check how to secure minio, out of scope of this project.
+    #labels:
+    #  - "traefik.enable=true"
+    #  - "traefik.http.routers.minio.rule=Host(`backup.example.com`)"
+    #  - "traefik.http.routers.minio.entrypoints=websecure"
+    #  - "traefik.http.routers.minio.tls.certresolver=myresolver"
+    #  - "traefik.http.services.minio.loadbalancer.server.port=9000"
+
+networks:
+  erpnext-network:
+    external: true
+    name: <your_frappe_docker_project_name>_default
+
+volumes:
+  minio-vol:
+```
+
+Create backup service. Create file `backup-job.yml`
+
+```yaml
+version: "3.7"
+services:
+  push-backup:
+    image: frappe/erpnext-worker:v13
+    entrypoint: ["bash", "-c"]
+    command: ["docker-entrypoint.sh backup; docker-entrypoint.sh push-backup"]
+    environment:
+      - WITH_FILES=1
+      - BUCKET_NAME=erpnext
+      - REGION=us-east-1
+      - ACCESS_KEY_ID=RANDOMACCESSKEY
+      - SECRET_ACCESS_KEY=RANDOMSECRETKEY
+      - ENDPOINT_URL=http://minio:9000
+      - BUCKET_DIR=backups
+      - BACKUP_LIMIT=8
+    volumes:
+      - "sites-vol:/home/frappe/frappe-bench/sites"
+    networks:
+      - erpnext-network
+
+networks:
+  erpnext-network:
+    external: true
+    name: <your_frappe_docker_project_name>_default
+
+volumes:
+  sites-vol:
+    external: true
+    name: <your_frappe_docker_project_name>_sites-vol
+```
+
+Add crontab entry for backup every 6 hours
+
+```
+0 */6 * * * /usr/local/bin/docker-compose -f /path/to/backup-job.yml start > /dev/null
+```
