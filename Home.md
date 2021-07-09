@@ -8,6 +8,7 @@ Welcome to the frappe_docker wiki!
   - [Backup and Push to cloud Cron job](Backup-and-Push-to-cloud-Cron-job)
   - [Expose native bench through traefik](Expose-native-bench-through-traefik)
   - [Patch code from images](Patch-code-from-images)
+  - [Build Version 10 Images](Build-Version-10-Images)
 - DevOps
   - [Add custom domain using Traefik](Add-custom-domain-using-Traefik)
   - [Try production migration locally or on staging](Try-production-migration-locally-or-on-staging)
