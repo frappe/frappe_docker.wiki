@@ -6,7 +6,7 @@ Remove the traefik service from docker-compose.yml
 
 ### Step 2
 
-Create a nginx config file `/opt/nginx/conf/serve-8001.conf`:
+Create nginx config file `/opt/nginx/conf/serve-8001.conf`:
 
 ```
 server {
