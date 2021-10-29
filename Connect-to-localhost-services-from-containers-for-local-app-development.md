@@ -53,3 +53,17 @@ docker run -d \
 This will start a service called `localizer`. It will relay request from container port `8080` to localhost on any port set in `API_PORT`.
 
 Now you can set Webhook URL to `http://localizer:8080/path/to/dev/app/endpoint` and it will relay requests
+
+### Not using separate container
+
+Add following to frappe container from the `.devcontainer/docker-compose.yml`:
+
+```yaml
+...
+    extra_hosts:
+      app1.localhost: 172.17.0.1
+      app2.localhost: 172.17.0.1
+...
+```
+
+This is makes the domain names `app1.localhost` and `app2.localhost` connect to docker host and connect to services running on localhost.
