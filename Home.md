@@ -1,10 +1,13 @@
+# WIKI IS NOT MAINTAINED
+
+refer frappe_docker/README.md and frappe_docker/docs
+
 Welcome to the frappe_docker wiki!
 
 - Development
   - [Connect to localhost services from containers for local app development](Connect-to-localhost-services-from-containers-for-local-app-development)
   - [Bench Console and VS Code debugger](Bench-Console-and-VS-Code-debugger)
 - Production
-  - [Easiest Install](Easiest-Install)
   - [Backup and Push to cloud Cron job](Backup-and-Push-to-cloud-Cron-job)
   - [Expose native bench through traefik](Expose-native-bench-through-traefik)
   - [Patch code from images](Patch-code-from-images)
