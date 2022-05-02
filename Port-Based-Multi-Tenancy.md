@@ -21,7 +21,7 @@ server {
 
 		proxy_set_header X-Frappe-Site-Name mysite.localhost;
 		proxy_set_header Host mysite.localhost;
-		proxy_pass  http://erpnext-nginx;
+		proxy_pass  http://frontend;
 	}
 } 
 ```
