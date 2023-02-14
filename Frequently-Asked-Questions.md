@@ -9,6 +9,7 @@
 - [How to build arm64 images?](#how-to-build-arm64-images)
 - [How to restart bench?](#how-to-restart-bench)
 - [How to execute bench commands?](#how-to-execute-bench-commands)
+- [Why do some containers exit?](#why-do-some-containers-exit)
 
 
 ### How to install official or custom apps?
@@ -66,5 +67,11 @@ Restarting all the containers restarts the bench. Supervisor is not necessary an
 ### How to execute bench commands?
 
 As a quick fix you can enter into `gunicorn` container and execute commands. As a good practice you can start a separate container with `sites` volume attached and attached to common network of existing containers and execute the commands. If done from separate container even if any thing changes the app code, it'll only affect the temporary container started to execute commands.
+
+[back to FAQ](#frequently-asked-questions)
+
+### Why do some containers exit?
+
+`configurator` service from `pwd.yml` or `compose.yaml` and `create-site` service from `pwd.yml` will exit with status code 0 after completion. They are only executed once and closed. Reference in [documentation](https://github.com/frappe/frappe_docker/blob/main/docs/single-compose-setup.md#run-once-configuration).
 
 [back to FAQ](#frequently-asked-questions)
