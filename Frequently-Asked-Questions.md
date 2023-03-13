@@ -56,6 +56,8 @@ Check old branches of this git repository. `compat`, `compat-2022`, `version-10`
 
 Easiest way to build `arm64` images is to execute build on `arm64` runner. Currently `frappe/bench` image is made for `amd64` and `arm64`. If you wish to build for multi arch, use `--platform` flag for buildx command. Refer [official docker documentation](https://docs.docker.com/build/building/multi-platform)
 
+ARM64 builds always cause problems with automation, List of PRs and reverts related to ARM64, you can join the list. https://github.com/frappe/frappe_docker/pulls?q=is%3Apr+arm64+is%3Aclosed
+
 [back to FAQ](#frequently-asked-questions)
 
 ### How to restart bench?
