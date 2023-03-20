@@ -1,6 +1,7 @@
 ## Frequently Asked Questions
 
 - [How to install official or custom apps?](#how-to-install-official-or-custom-apps)
+- [What is the difference between production image and development image?](#what-is-the-difference-between-production-image-and-development-image)
 - [How to build assets?](#how-to-build-assets)
 - [How to update?](#how-to-update)
 - [How to take backups?](#how-to-take-backups)
@@ -19,6 +20,14 @@ In case of production setup you need to build your custom image for installing a
 To build image refer documentation to build [custom apps](https://github.com/frappe/frappe_docker/blob/main/docs/custom-apps.md). To automate it using CI refer [this post](https://discuss.frappe.io/t/container-builds/99916/2).
 
 In case of development setup, you can do `bench get-app` as usual.
+
+[back to FAQ](#frequently-asked-questions)
+
+### What is the difference between production image and development image?
+
+The `bench` image is used for frappe app development. It starts all the required services and a service called `frappe` with all the tools required for development. It can be used independently or it integrates well with [VS Code devcontainers](https://code.visualstudio.com/docs/devcontainers/containers)
+
+The production image is built with immutable application code. It packages just the dependencies and application code required to run in production. These images cannot be used for development or to change and push app code.
 
 [back to FAQ](#frequently-asked-questions)
 
