@@ -25,7 +25,7 @@ In case of development setup, you can do `bench get-app` as usual.
 
 ### What is the difference between production image and development image?
 
-The `bench` image is used for frappe app development. It starts all the required services and a service called `frappe` with all the tools required for development. It can be used independently or it integrates well with [VS Code devcontainers](https://code.visualstudio.com/docs/devcontainers/containers). Read more for [development setup](https://github.com/frappe/frappe_docker/blob/main/docs/development.md)
+The `bench` image is used for frappe app development. It starts all the required services and a service called `frappe` with all the tools required for development. It can be used independently or it integrates well with [VS Code devcontainers](https://code.visualstudio.com/docs/devcontainers/containers). Read more for [development setup](https://github.com/frappe/frappe_docker/blob/main/docs/development.md).
 
 The [production](https://github.com/frappe/frappe_docker#production) setup is built with immutable application code. It packages just the dependencies and application code required to run in production. These images cannot be used for development or to change and push app code.
 
