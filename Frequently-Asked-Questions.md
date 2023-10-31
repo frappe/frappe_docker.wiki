@@ -11,7 +11,7 @@
 - [How to restart bench?](#how-to-restart-bench)
 - [How to execute bench commands?](#how-to-execute-bench-commands)
 - [Why do some containers exit?](#why-do-some-containers-exit)
-
+- [SocketIO does not work with pwd.yml](#socketio-does-not-work-with-pwdyml)
 
 ### How to install official or custom apps?
 
@@ -84,5 +84,22 @@ As a quick fix you can enter into `gunicorn` container and execute commands. As 
 ### Why do some containers exit?
 
 `configurator` service from `pwd.yml` or `compose.yaml` and `create-site` service from `pwd.yml` will exit with status code 0 after completion. They are only executed once and closed. Reference in [documentation](https://github.com/frappe/frappe_docker/blob/main/docs/single-compose-setup.md#run-once-configuration).
+
+[back to FAQ](#frequently-asked-questions)
+
+### SocketIO does not work with pwd.yml
+
+For socketio to work host header must match site name. [Code](https://github.com/frappe/frappe/blob/version-15/realtime/middlewares/authenticate.js)
+
+In case of localhost setup make following changes to `pwd.yml`:
+
+1. Set environment variable `FRAPPE_SITE_NAME_HEADER` under `frontend` service to `$$host`.
+2. Change site name from `frontend` to `frontend.localhost` under `create-site` service command. Any name appended by `.localhost` can be chosen.
+3. Add `frontend.localhost:host-gateway` in `extra_hosts` under `websocket` service. Note choose appropriate site name that was created and set above.
+
+In case of production setup make following changes to `pwd.yml`:
+
+1. Set environment variable `FRAPPE_SITE_NAME_HEADER` under `frontend` service to `$$host`.
+2. Change site name from `frontend` to `erp.example.com` under `create-site` service command. Any domain name that resolves to the server IP can be used here.
 
 [back to FAQ](#frequently-asked-questions)
