@@ -17,7 +17,7 @@
 
 In case of production setup you need to build your custom image for installing apps. This repository only publishes frappe/erpnext image with no additional app. You CANNOT `bench get-app` in running containers.
 
-To build image refer documentation to build [custom apps](https://github.com/frappe/frappe_docker/blob/main/docs/custom-apps.md). To automate it using CI refer [this post](https://discuss.frappe.io/t/container-builds/99916/2).
+To build image refer documentation to build [custom apps](https://github.com/frappe/frappe_docker/blob/main/docs/container-setup/02-build-setup.md). To automate it using CI refer [this post](https://discuss.frappe.io/t/container-builds/99916/2).
 
 In case of development setup, you can do `bench get-app` as usual.
 
