@@ -45,7 +45,7 @@ Change the image tag for all the frappe framework services, take down all the co
 
 ### How to take backups?
 
-As there is no cron schedule running in containers, you will need to setup a cron task manually. Refer documentation for [backups](https://github.com/frappe/frappe_docker/blob/main/docs/backup-and-push-cronjob.md)
+As there is no cron schedule running in containers, you will need to setup a cron task manually. Refer documentation for [backups](https://github.com/frappe/frappe_docker/blob/main/docs/03-production/02-backup-strategy.md)
 
 [back to FAQ](#frequently-asked-questions)
 
