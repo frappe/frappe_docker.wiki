@@ -83,7 +83,7 @@ As a quick fix you can enter into `gunicorn` container and execute commands. As 
 
 ### Why do some containers exit?
 
-`configurator` service from `pwd.yml` or `compose.yaml` and `create-site` service from `pwd.yml` will exit with status code 0 after completion. They are only executed once and closed. Reference in [documentation](https://github.com/frappe/frappe_docker/blob/main/docs/single-compose-setup.md#run-once-configuration).
+`configurator` service from `pwd.yml` or `compose.yaml` and `create-site` service from `pwd.yml` will exit with status code 0 after completion. They are only executed once and closed. Reference in [documentation](https://github.com/frappe/frappe_docker/blob/main/docs/single-compose-setup.md#run-once-configuration) <= Broken Link.
 
 [back to FAQ](#frequently-asked-questions)
 
