@@ -93,7 +93,7 @@ For socketio to work host header must match site name. [Code](https://github.com
 
 In case of localhost setup make following changes to `pwd.yml`:
 
-1. Set environment variable `FRAPPE_SITE_NAME_HEADER` under `frontend` service to `$$host`.
+1. Set environment variable `FRAPPE_SITE_NAME_HEADER` under `frontend` service to `$$host`. [code](https://github.com/frappe/frappe_docker/blob/4351b0514127edf2a150acfcb5485b7b305c1989/pwd.yml#L115)
 2. Change site name from `frontend` to `frontend.localhost` under `create-site` service command. Any name appended by `.localhost` can be chosen.
 3. Add `frontend.localhost:host-gateway` in `extra_hosts` under `websocket` service. Note choose appropriate site name that was created and set above.
 
