@@ -95,7 +95,7 @@ In case of localhost setup make following changes to `pwd.yml`:
 
 1. Set environment variable `FRAPPE_SITE_NAME_HEADER` under `frontend` service to `$$host`. [Code line to change](https://github.com/frappe/frappe_docker/blob/4351b0514127edf2a150acfcb5485b7b305c1989/pwd.yml#L115)
 2. Change site name from `frontend` to `frontend.localhost` under `create-site` service command. Any name appended by `.localhost` can be chosen. [Code line to change](https://github.com/frappe/frappe_docker/blob/4351b0514127edf2a150acfcb5485b7b305c1989/pwd.yml#L78)
-3. Add `frontend.localhost:host-gateway` in `extra_hosts` under `websocket` service. Note: Choose appropriate site name that was created and set above. [Code region where to add the extra parameter](https://github.com/frappe/frappe_docker/blob/4351b0514127edf2a150acfcb5485b7b305c1989/pwd.yml#L198-L213)
+3. Add `frontend.localhost:host-gateway` in `extra_hosts` under `websocket` service. Note: Choose appropriate site name that was created and set above. [Code region where to add the extra parameter](https://github.com/frappe/frappe_docker/blob/4351b0514127edf2a150acfcb5485b7b305c1989/pwd.yml#L198-L213), [Link to docker compose specification of extra_hosts paramater](https://docs.docker.com/reference/compose-file/build/#extra_hosts)
 
 In case of production setup make following changes to `pwd.yml`:
 
