@@ -102,6 +102,6 @@ In case of production setup make following changes to `pwd.yml`:
 1. Set environment variable `FRAPPE_SITE_NAME_HEADER` under `frontend` service to `$$host`.
 2. Change site name from `frontend` to `erp.example.com` under `create-site` service command. Any domain name that resolves to the server IP can be used here.
 
-Learn about how SocketIO technically works: [socket.io](https://github.com/socketio/socket.io-protocol) is a specific internet protocol based on the [engine.io](https://github.com/socketio/engine.io-protocol) protocol which in turn is built on the [WebSocket](https://en.wikipedia.org/wiki/WebSocket) protocol.
+Learn about how SocketIO technically works: [socket.io](https://github.com/socketio/socket.io-protocol) is a specific computer communications protocol based on the [engine.io](https://github.com/socketio/engine.io-protocol) protocol which in turn is built on the [WebSocket](https://en.wikipedia.org/wiki/WebSocket)(with examples) protocol defined by [RFC 6455](https://www.rfc-editor.org/rfc/rfc6455).
 
 [back to FAQ](#frequently-asked-questions)
